@@ -1,0 +1,139 @@
+{
+  "tool": "envlint",
+  "version": "0.1.0",
+  "generatedAt": "2026-06-01T03:19:22.589Z",
+  "summary": {
+    "files": 1,
+    "keys": 10,
+    "score": 0,
+    "grade": "F",
+    "errors": 8,
+    "warnings": 3,
+    "infos": 2,
+    "secrets": 3
+  },
+  "files": [
+    {
+      "source": "examples/.env.local",
+      "keys": 10,
+      "score": 0,
+      "grade": "F",
+      "counts": {
+        "error": 8,
+        "warning": 3,
+        "info": 2
+      },
+      "secrets": 3,
+      "issues": [
+        {
+          "rule": "missing-keys",
+          "severity": "error",
+          "key": "SESSION_TIMEOUT",
+          "message": "Missing key \"SESSION_TIMEOUT\" (present in examples/.env.example)",
+          "fix": "Add \"SESSION_TIMEOUT=\" to examples/.env.local."
+        },
+        {
+          "rule": "missing-keys",
+          "severity": "error",
+          "key": "AWS_REGION",
+          "message": "Missing key \"AWS_REGION\" (present in examples/.env.example)",
+          "fix": "Add \"AWS_REGION=\" to examples/.env.local."
+        },
+        {
+          "rule": "extra-keys",
+          "severity": "warning",
+          "key": "aws_region",
+          "line": 16,
+          "message": "Key \"aws_region\" is not in examples/.env.example",
+          "fix": "Document \"aws_region\" in examples/.env.example, or remove it."
+        },
+        {
+          "rule": "extra-keys",
+          "severity": "warning",
+          "key": "EXTRA_DEBUG",
+          "line": 21,
+          "message": "Key \"EXTRA_DEBUG\" is not in examples/.env.example",
+          "fix": "Document \"EXTRA_DEBUG\" in examples/.env.example, or remove it."
+        },
+        {
+          "rule": "duplicate-key",
+          "severity": "error",
+          "key": "ENABLE_SIGNUP",
+          "line": 20,
+          "message": "Duplicate key \"ENABLE_SIGNUP\" (lines 19, 20)",
+          "detail": "The last assignment wins — earlier ones are silently ignored.",
+          "fix": "Keep a single \"ENABLE_SIGNUP=\" assignment."
+        },
+        {
+          "rule": "placeholder-value",
+          "severity": "info",
+          "key": "EXTRA_DEBUG",
+          "line": 21,
+          "message": "\"EXTRA_DEBUG\" still has a placeholder value (\"changeme\")",
+          "fix": "Replace the placeholder for \"EXTRA_DEBUG\" with a real value."
+        },
+        {
+          "rule": "unquoted-spaces",
+          "severity": "warning",
+          "key": "DATABASE_URL",
+          "line": 8,
+          "message": "Unquoted value with spaces for \"DATABASE_URL\" (line 8)",
+          "detail": "Some parsers truncate at the first space.",
+          "fix": "Wrap the value in quotes: DATABASE_URL=\"postgres://user:pass word@localhost:5432…\"."
+        },
+        {
+          "rule": "lowercase-key",
+          "severity": "info",
+          "key": "aws_region",
+          "line": 16,
+          "message": "Key \"aws_region\" is not UPPER_SNAKE_CASE",
+          "fix": "Rename to \"AWS_REGION\"."
+        },
+        {
+          "rule": "secret-detected",
+          "severity": "error",
+          "key": "JWT_SECRET",
+          "line": 11,
+          "message": "Possible JSON Web Token in \"JWT_SECRET\" (line 11)",
+          "detail": "Value looks like a real secret: eyJh************e123",
+          "fix": "Move real secrets out of committed files; keep only placeholders in examples and use a secret manager."
+        },
+        {
+          "rule": "secret-detected",
+          "severity": "error",
+          "key": "API_TOKEN",
+          "line": 14,
+          "message": "Possible High-entropy string in \"API_TOKEN\" (line 14)",
+          "detail": "Value looks like a real secret: Zx9K************6Dd8",
+          "fix": "Move real secrets out of committed files; keep only placeholders in examples and use a secret manager."
+        },
+        {
+          "rule": "secret-detected",
+          "severity": "error",
+          "key": "SERVICE_KEY",
+          "line": 15,
+          "message": "Possible High-entropy string in \"SERVICE_KEY\" (line 15)",
+          "detail": "Value looks like a real secret: 8fK3************1Pe5",
+          "fix": "Move real secrets out of committed files; keep only placeholders in examples and use a secret manager."
+        },
+        {
+          "rule": "schema-type",
+          "severity": "error",
+          "key": "PORT",
+          "line": 5,
+          "message": "\"PORT\" should be port but got \"not-a-port\"",
+          "fix": "Make \"PORT\" a valid port."
+        },
+        {
+          "rule": "schema-type",
+          "severity": "error",
+          "key": "DATABASE_URL",
+          "line": 8,
+          "message": "\"DATABASE_URL\" should be url but got \"postgres://user:pass word@localhost:5432…\"",
+          "fix": "Make \"DATABASE_URL\" a valid url."
+        }
+      ],
+      "reference": "examples/.env.example"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "example": "examples/.env.example",
+  "scanSecrets": true,
+  "minScore": 80,
+  "allowEmpty": ["AWS_ACCESS_KEY_ID"],
+  "ignoreKeys": [],
+  "disableRules": [],
+  "ruleSeverity": {},
+  "schema": {
+    "PORT": { "type": "port" },
+    "NODE_ENV": { "enum": ["development", "production", "test"] },
+    "DATABASE_URL": { "type": "url" }
+  }
+}
